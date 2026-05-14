@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>For My Love ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:#0b0b0b;
+  color:white;
+  overflow-x:hidden;
+}
+
+/* LOADER */
+
+.loader{
+  position:fixed;
+  inset:0;
+  background:black;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  z-index:99999;
+  transition:1s;
+}
+
+.loader h1{
+  font-family:'Great Vibes',cursive;
+  font-size:70px;
+  color:#ff8eb5;
+  animation:pulse 2s infinite;
+}
+
+.loader p{
+  margin-top:10px;
+  color:#aaa;
+}
+
+@keyframes pulse{
+  0%,100%{
+    transform:scale(1);
+  }
+  50%{
+    transform:scale(1.08);
+  }
+}
+
+/* BACKGROUND PARTICLE */
+
+.stars{
+  position:fixed;
+  width:100%;
+  height:100%;
+  z-index:-1;
+  overflow:hidden;
+}
+
+.star{
+  position:absolute;
+  width:2px;
+  height:2px;
+  background:white;
+  border-radius:50%;
+  animation:blink 2s infinite alternate;
+}
+
+@keyframes blink{
+  from{
+    opacity:0.2;
+  }
+  to{
+    opacity:1;
+  }
+}
+
+/* HERO */
+
+.hero{
+  height:100vh;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  padding:20px;
+  overflow:hidden;
+}
+
+.hero::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+  linear-gradient(rgba(0,0,0,0.5),rgba(0,0,0,0.7)),
+  url('foto1.jpg') center/cover;
+  filter:blur(4px);
+  transform:scale(1.1);
+}
+
+.hero-content{
+  position:relative;
+  z-index:2;
+  animation:fadeUp 2s ease;
+}
+
+.hero-img{
+  width:230px;
+  height:230px;
+  object-fit:cover;
+  border-radius:50%;
+  border:5px solid rgba(255,255,255,0.8);
+  box-shadow:0 0 40px rgba(255,255,255,0.4);
+  animation:float 4s ease-in-out infinite;
+}
+
+@keyframes float{
+  0%,100%{
+    transform:translateY(0px);
+  }
+  50%{
+    transform:translateY(-15px);
+  }
+}
+
+.hero h1{
+  margin-top:25px;
+  font-size:90px;
+  font-family:'Great Vibes',cursive;
+  color:#ff9ec4;
+}
+
+.hero p{
+  margin-top:20px;
+  font-size:22px;
+  max-width:750px;
+  line-height:1.9;
+  color:#f0f0f0;
+}
+
+.btn{
+  margin-top:40px;
+  padding:18px 45px;
+  border:none;
+  border-radius:50px;
+  font-size:18px;
+  font-weight:600;
+  cursor:pointer;
+  color:white;
+  background:linear-gradient(45deg,#ff4f81,#ff84b7);
+  transition:0.4s;
+  box-shadow:0 0 25px rgba(255,105,180,0.5);
+}
+
+.btn:hover{
+  transform:scale(1.08);
+  box-shadow:0 0 40px rgba(255,105,180,0.9);
+}
+
+@keyframes fadeUp{
+  from{
+    opacity:0;
+    transform:translateY(40px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+/* SECTION */
+
+.section{
+  padding:120px 10%;
+  text-align:center;
+}
+
+.title{
+  font-size:70px;
+  color:#ff8eb5;
+  margin-bottom:30px;
+  font-family:'Great Vibes',cursive;
+}
+
+.text{
+  max-width:900px;
+  margin:auto;
+  font-size:21px;
+  line-height:2.1;
+  color:#ddd;
+}
+
+/* GALLERY */
+
+.gallery{
+  margin-top:60px;
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:30px;
+}
+
+.gallery img{
+  width:100%;
+  height:420px;
+  object-fit:cover;
+  border-radius:30px;
+  transition:0.5s;
+  box-shadow:0 0 25px rgba(255,255,255,0.08);
+}
+
+.gallery img:hover{
+  transform:translateY(-10px) scale(1.03);
+}
+
+/* LOVE LETTER */
+
+.letter{
+  margin-top:80px;
+  padding:60px;
+  border-radius:35px;
+  background:rgba(255,255,255,0.05);
+  backdrop-filter:blur(10px);
+  border:1px solid rgba(255,255,255,0.1);
+  box-shadow:0 0 30px rgba(255,255,255,0.05);
+}
+
+.letter p{
+  font-size:21px;
+  line-height:2.2;
+  color:#f2f2f2;
+}
+
+/* TIMELINE */
+
+.timeline{
+  margin-top:100px;
+}
+
+.timeline-box{
+  margin:30px auto;
+  max-width:700px;
+  padding:30px;
+  border-radius:25px;
+  background:rgba(255,255,255,0.05);
+  border:1px solid rgba(255,255,255,0.08);
+  transition:0.4s;
+}
+
+.timeline-box:hover{
+  transform:scale(1.03);
+}
+
+.timeline-box h2{
+  color:#ff9ec4;
+  margin-bottom:15px;
+}
+
+/* FINAL */
+
+.final{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+  text-align:center;
+  padding:20px;
+  position:relative;
+}
+
+.final::before{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:
+  linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.9)),
+  url('foto2.jpg') center/cover;
+  z-index:-1;
+}
+
+.final h1{
+  font-size:100px;
+  font-family:'Great Vibes',cursive;
+  color:#ff9ec4;
+}
+
+.final p{
+  margin-top:20px;
+  font-size:25px;
+  color:#eee;
+}
+
+.love-btn{
+  margin-top:40px;
+  padding:18px 50px;
+  border:none;
+  border-radius:50px;
+  background:#ff4f81;
+  color:white;
+  font-size:20px;
+  cursor:pointer;
+  transition:0.4s;
+}
+
+.love-btn:hover{
+  transform:scale(1.1);
+}
+
+/* POPUP */
+
+.popup{
+  position:fixed;
+  inset:0;
+  background:rgba(0,0,0,0.85);
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  pointer-events:none;
+  transition:0.5s;
+  z-index:9999;
+}
+
+.popup.show{
+  opacity:1;
+  pointer-events:auto;
+}
+
+.popup-content{
+  background:white;
+  color:#ff4f81;
+  width:90%;
+  max-width:550px;
+  padding:60px;
+  border-radius:35px;
+  text-align:center;
+  animation:zoom 0.6s ease;
+}
+
+.popup-content h2{
+  font-size:55px;
+  font-family:'Great Vibes',cursive;
+}
+
+.popup-content p{
+  margin-top:20px;
+  font-size:22px;
+  line-height:2;
+}
+
+@keyframes zoom{
+  from{
+    transform:scale(0.5);
+    opacity:0;
+  }
+  to{
+    transform:scale(1);
+    opacity:1;
+  }
+}
+
+/* HEARTS */
+
+.heart{
+  position:fixed;
+  top:-20px;
+  color:#ff8eb5;
+  animation:fall linear forwards;
+  z-index:999;
+}
+
+@keyframes fall{
+  to{
+    transform:translateY(110vh);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+  .hero h1{
+    font-size:60px;
+  }
+
+  .hero p{
+    font-size:18px;
+  }
+
+  .title{
+    font-size:50px;
+  }
+
+  .final h1{
+    font-size:60px;
+  }
+
+  .hero-img{
+    width:180px;
+    height:180px;
+  }
+
+  .letter{
+    padding:35px;
+  }
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- STARS -->
+<div class="stars" id="stars"></div>
+
+<!-- LOADER -->
+
+<div class="loader" id="loader">
+  <h1>Loading Our Memories ❤️</h1>
+  <p>Please wait...</p>
+</div>
+
+<!-- HERO -->
+
+<section class="hero">
+
+  <div class="hero-content">
+
+    <!-- FOTO UTAMA -->
+    <img src="foto1.jpg" class="hero-img">
+
+    <h1>Hai Sayang ❤️</h1>
+
+    <p>
+      Aku bikin ini bukan karena aku gabut.
+      Tapi karena aku benar-benar serius sama kamu.
+      Aku mau nunjukin kalau kamu itu spesial banget buat aku.
+    </p>
+
+    <button class="btn" onclick="scrollToLove()">
+      Buka Isi Hati Aku 💌
+    </button>
+
+  </div>
+
+</section>
+
+<!-- LOVE SECTION -->
+
+<section class="section" id="love">
+
+  <h1 class="title">Tentang Kamu ✨</h1>
+
+  <p class="text">
+    Sejak kenal kamu, hidup aku berubah jadi lebih indah.
+    Kamu bikin hari-hari aku punya alasan buat senyum.
+    Aku suka semuanya tentang kamu.
+    Cara kamu ketawa, cara kamu ngomel,
+    bahkan cara kamu diem pun bikin aku nyaman.
+    <br><br>
+    Kalau disuruh milih rumah paling nyaman,
+    aku bakal pilih kamu.
+  </p>
+
+  <!-- FOTO -->
+
+  <div class="gallery">
+
+    <img src="https://imgur.com/a/Id9sTIg">
+    <img src="https://imgur.com/a/Id9sTIg">
+    <img src="https://imgur.com/a/Id9sTIg">
+
+  </div>
+
+  <!-- LETTER -->
+
+  <div class="letter">
+
+    <h1 class="title">Surat Buat Kamu 💖</h1>
+
+    <p>
+      Aku gak tau hubungan kita ke depannya bakal gimana.
+      Tapi satu hal yang aku tau,
+      aku selalu pengen ada di samping kamu.
+      <br><br>
+      Aku mau jadi alasan kamu bahagia.
+      Aku mau jadi tempat kamu pulang.
+      Aku mau jadi orang yang selalu bikin kamu ngerasa dicintai.
+      <br><br>
+      Kalau suatu hari dunia jahat sama kamu,
+      sini cerita ke aku ya.
+      Karena aku bakal selalu ada buat kamu ❤️
+    </p>
+
+  </div>
+
+  <!-- TIMELINE -->
+
+  <div class="timeline">
+
+    <h1 class="title">Our Story 📖</h1>
+
+    <div class="timeline-box">
+      <h2>✨ Awal Kenal</h2>
+      <p>
+        Dari yang awalnya cuma strangers, ketemu lewat roblox, ngobrol ngalor ngidul, sampai akhirnya kita jadi deket.
+      </p>
+    </div>
+
+    <div class="timeline-box">
+      <h2>💞 Mulai Deket</h2>
+      <p>
+        Dari chat random, dan iseng call, saling ngasih kabar tiap hari,
+        sampai jadi candu setiap hari.
+      </p>
+    </div>
+
+    <div class="timeline-box">
+      <h2>❤️ Sekarang</h2>
+      <p>
+        Sekarang aku cuma mau satu 
+        tetap sama kamu selama mungkin.
+      </p>
+    </div>
+
+  </div>
+
+</section>
+
+<!-- FINAL -->
+
+<section class="final">
+
+  <h1>I Love You ❤️</h1>
+
+  <p>
+    dan aku bakal terus buktiin itu setiap hari.
+  </p>
+
+  <button class="love-btn" onclick="showPopup()">
+    Klik Terakhir 💘
+  </button>
+
+</section>
+
+<!-- POPUP -->
+
+<div class="popup" id="popup">
+
+  <div class="popup-content">
+
+    <h2>Untuk Kamu ❤️</h2>
+
+    <p>
+      Makasih udah hadir di hidup aku.
+      Jangan bosen bosen sama aku yaa 🥺
+      <br><br>
+      Aku sayang banget sama kamu bebeacuuu.
+      Selalu.
+    </p>
+
+  </div>
+
+</div>
+
+<!-- MUSIC -->
+
+<!--
+CARA MASUKIN LAGU:
+
+1. Ambil lagu favorit kalian
+2. Rename jadi:
+   lagu.mp3
+3. Taruh di folder yang sama
+
+CONTOH:
+LANY - XXL.mp3
+ubah jadi:
+lagu.mp3
+-->
+
+<audio autoplay loop>
+  <source src="https://files.catbox.moe/bg3461.mp3" type="audio/mp3">
+</audio>
+
+<script>
+
+/* LOADER */
+
+window.onload = () => {
+
+  setTimeout(() => {
+
+    document.getElementById('loader').style.opacity='0';
+
+    setTimeout(() => {
+      document.getElementById('loader').style.display='none';
+    },1000)
+
+  },2500)
+
+}
+
+/* SCROLL */
+
+function scrollToLove(){
+
+  document.getElementById('love')
+  .scrollIntoView({
+    behavior:'smooth'
+  });
+
+}
+
+/* POPUP */
+
+function showPopup(){
+
+  document.getElementById('popup')
+  .classList.add('show');
+
+}
+
+/* HEART */
+
+function createHeart(){
+
+  const heart = document.createElement('div');
+
+  heart.classList.add('heart');
+
+  heart.innerHTML='❤';
+
+  heart.style.left=Math.random()*100+'vw';
+
+  heart.style.fontSize=
+  (Math.random()*25+15)+'px';
+
+  heart.style.animationDuration=
+  (Math.random()*4+3)+'s';
+
+  document.body.appendChild(heart);
+
+  setTimeout(()=>{
+    heart.remove();
+  },7000)
+
+}
+
+setInterval(createHeart,250);
+
+/* STARS */
+
+for(let i=0;i<120;i++){
+
+  const star=document.createElement('div');
+
+  star.classList.add('star');
+
+  star.style.top=Math.random()*100+'%';
+  star.style.left=Math.random()*100+'%';
+
+  star.style.animationDuration=
+  (Math.random()*3+1)+'s';
+
+  document.getElementById('stars')
+  .appendChild(star);
+
+}
+
+</script>
+
+</body>
+</html>
